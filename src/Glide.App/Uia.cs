@@ -148,6 +148,7 @@ internal sealed class Uia
             "radio" => Get<bool>(e, SelectionItemPattern.IsSelectedProperty) ? "1" : "0",
             "slider" or "stepper" or "progress" when Get<object>(e, RangeValuePattern.ValueProperty) is double d => d.ToString("0.##"),
             "field" or "textarea" or "combobox" or "row" when hasValue => Get<string>(e, ValuePattern.ValueProperty),
+            "field" or "textarea" => DocumentText(e),
             _ => null,
         };
         var key = string.Join(".", e.GetRuntimeId());
@@ -158,6 +159,13 @@ internal sealed class Uia
             Frame = new Box(frame.X, frame.Y, frame.Width, frame.Height), Enabled = Get<bool>(e, AutomationElement.IsEnabledProperty),
             Focused = Get<bool>(e, AutomationElement.HasKeyboardFocusProperty), Selected = role is "row" or "tab" && Get<bool>(e, SelectionItemPattern.IsSelectedProperty), Layer = layer,
         };
+    }
+
+    /// <summary>Editors such as Notepad and Word offer their text only this way.</summary>
+    private static string? DocumentText(AutomationElement e)
+    {
+        try { return e.TryGetCurrentPattern(TextPattern.Pattern, out var p) ? ((TextPattern)p).DocumentRange.GetText(2000).ReplaceLineEndings("\n") : null; }
+        catch (Exception x) when (IsGone(x)) { return null; }
     }
 
     /// <summary>An element of the latest reading as it is now, or null when it is gone.</summary>

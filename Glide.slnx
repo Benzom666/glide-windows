@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Glide.Core/Glide.Core.csproj" />
+  <Project Path="src/Glide.Voice/Glide.Voice.csproj" />
+  <Project Path="src/Glide.App/Glide.App.csproj" />
+  <Project Path="tests/Glide.Tests/Glide.Tests.csproj" />
+</Solution>

@@ -1,0 +1,54 @@
+name: Windows
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet build Glide.slnx -c Release -warnaserror
+      - run: dotnet test tests/Glide.Tests -c Release --no-build
+      - name: The published app starts and stays running
+        shell: pwsh
+        run: |
+          dotnet publish src/Glide.App -c Release -r win-x64 --self-contained -o publish
+          $p = Start-Process publish/Glide.exe -PassThru
+          Start-Sleep 8
+          if ($p.HasExited) { throw "Glide exited with code $($p.ExitCode)" }
+          $p.Kill()
+
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet build src/Glide.App -c Release -o publish
+      - name: Drive Notepad and a message box
+        shell: pwsh
+        run: |
+          $p = Start-Process publish/Glide.exe -ArgumentList '--self-test', "$pwd/self-test.txt" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); Write-Host 'timed out' }
+          Get-Content self-test.txt -Encoding utf8
+          if ($p.ExitCode -ne 0) { throw "self-test failed ($($p.ExitCode))" }
+
+  voice:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env: { GLIDE_MODELS: '${{ github.workspace }}\models' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/cache@v4
+        with: { path: models, key: speech-models-1 }
+      - name: Download the models with the app's own downloader, then speak, listen and compare voices
+        run: dotnet test tests/Glide.Tests -c Release --filter ListensAndSpeaks --logger "console;verbosity=detailed"

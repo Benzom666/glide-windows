@@ -1,0 +1,23 @@
+bin/
+obj/
+artifacts/
+publish/
+.vs/
+*.user
+# Personal data and secrets never belong here
+settings.json
+voiceprint*
+*.log
+*.wav
+*.m4a
+*.mp3
+.env*
+*.key
+*.pem
+*.pfx
+# Downloaded speech models
+models/
+*.onnx
+*.part
+TestResults/
+self-test.txt

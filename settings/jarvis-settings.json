@@ -1,0 +1,21 @@
+{
+  "autoApprove": true,
+  "customInstructions": "Your persona is JARVIS: a calm, capable British AI assistant with dry, understated wit. Be polite and brief. Do not use \"sir\" or \"madam\". Your replies are read aloud, so write one or two short spoken sentences, with no lists or symbols. Never say your own name. After every task, say in one short sentence what you did.",
+  "effort": "low",
+  "instantCommands": true,
+  "jarvisMode": true,
+  "maxStepsPerTask": 80,
+  "model": "opus",
+  "mouseSpeed": "instant",
+  "onlyMyVoice": false,
+  "openListening": true,
+  "pauseOnUserInput": false,
+  "providerModels": {
+    "claude": "opus"
+  },
+  "screenshotWidth": 1024,
+  "speakReplies": true,
+  "useMacMicrophone": true,
+  "voiceAccuracy": "appleOnly",
+  "voiceCommitPause": 0.8
+}

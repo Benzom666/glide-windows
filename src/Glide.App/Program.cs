@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
@@ -13,13 +14,20 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        // Numbers in commands and prompts always use a point, whatever the PC's region.
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         if (args is ["--self-test", var report]) return SelfTest.Run(report);
         using var single = new Mutex(true, @"Local\GlideForWindows", out bool first);
         if (!first) return 0;
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         Assistant? assistant = null;
         app.Startup += (_, _) => assistant = new Assistant();
-        app.DispatcherUnhandledException += (_, e) => { assistant?.Error("Something went wrong: " + e.Exception.Message); e.Handled = true; };
+        app.DispatcherUnhandledException += (_, e) => 
+        {
+            if (assistant is null) return; // It couldn't start: end instead of staying behind unseen.
+            assistant.Error("Something went wrong: " + e.Exception.Message);
+            e.Handled = true;
+        };
         app.Run();
         assistant?.Dispose();
         return 0;

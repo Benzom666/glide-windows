@@ -3,7 +3,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <Version>0.1.0</Version>
     <!-- Lets the Windows app compile on macOS and Linux too. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>

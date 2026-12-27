@@ -64,7 +64,30 @@ Without the import, Glide asks before risky steps, needs the name, and pauses wh
 
 ## What was and wasn't tested
 
-The Windows tests are being run for the first time in this repo's Actions tab. Until this section lists their results, treat everything as untested on Windows.
+**Tested automatically on Windows** (GitHub's Windows Server machines; see the Actions tab):
+
+- Everything compiles, the unit tests pass, and the published app starts and keeps running.
+- A self-test on a real desktop, with a script in place of Claude: opens Notepad, reads its controls and text, clicks, types (including accents, Chinese and emoji), uses shortcuts, takes a screenshot, and draws on the screen without the drawing showing up in screenshots.
+- It asks before pressing Enter on a "Permanently delete this file?" box.
+- The speech models download, and speech recognition, the Jarvis voice and the voiceprint comparison work on a **synthetic** voice fed in as data, not through a microphone.
+
+**Tested only on a Mac**, where the shared code also runs:
+
+- One short task with the real Claude Code, on a pretend desktop.
+- The "is that for me?" check with Ollama and `llama3.2:3b`: 11 of 11 sample sentences right.
+
+**Not tested on Windows at all:**
+
+- A person using it on their own PC, including Windows 10 and Windows 11 themselves.
+- Claude Code together with this app on Windows: finding `claude`, signing in, and a whole real task.
+- Microphones, speakers, headsets and Bluetooth, and how well it hears people, accents or noisy rooms.
+- Telling real voices apart. The threshold comes from the Mac version, which uses a different build of the model, so it may accept or refuse the wrong person.
+- Ollama on Windows, and therefore talking without the name.
+- Pressing the shortcuts by hand, pausing when you touch the mouse or keyboard, the settings window, importing settings, and starting with Windows.
+- Browsers, Office, chat apps and Store apps. Only Notepad and a message box were driven.
+- Several monitors, display scaling other than 100%, other keyboard layouts and Windows on Arm.
+
+Try it first with auto-approve off, and with nothing important open.
 
 ## Known limits
 
